@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Fault A (货币转换5%偏差)",
+        "file": "ob_fault_a_v2.jsonl",
+        "ground_truth": [
+            "*->currencyservice:Convert.resp.*"
+        ],
+        "description": "货币转换结果被人为增加5%"
+    },
+    {
+        "name": "Fault B (邮编归零)",
+        "file": "ob_fault_b_v2.jsonl",
+        "ground_truth": [
+            "checkoutservice->shippingservice:GetQuote.req.address.*"
+        ],
+        "description": "邮编被置零"
+    },
+    {
+        "name": "Fault C (运费+$2)",
+        "file": "ob_fault_c_v2.jsonl",
+        "ground_truth": [
+            "*->shippingservice:GetQuote.resp.costUsd.*"
+        ],
+        "description": "运费被固定增加$2.00"
+    },
+    {
+        "name": "Fault D (购物车随机丢商品)",
+        "file": "ob_fault_d_v2.jsonl",
+        "ground_truth": [
+            "checkoutservice->shippingservice:GetQuote.req.items.quantity.sum.*",
+            "checkoutservice->shippingservice:ShipOrder.req.items.quantity.sum.*",
+            "checkoutservice->emailservice:SendOrderConfirmation.req.order.items.item.quantity.sum.*"
+        ],
+        "description": "订单处理时购物车商品数量减少"
+    },
+    {
+        "name": "Fault E (总价不含运费)",
+        "file": "ob_fault_e_v2.jsonl",
+        "ground_truth": [
+            "checkoutservice->paymentservice:Charge.req.amount.*"
+        ],
+        "description": "支付金额少于应付金额（不包含运费）"
+    }
+]

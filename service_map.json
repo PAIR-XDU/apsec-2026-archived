@@ -1,0 +1,10 @@
+{
+  "frontend": {"port": 8081},
+  "checkoutservice": {"port": 5051},
+  "cartservice": {"port": 7071},
+  "productcatalogservice": {"port": 3551},
+  "currencyservice": {"port": 7001},
+  "shippingservice": {"port": 50052},
+  "paymentservice": {"port": 50054},
+  "emailservice": {"port": 8083}
+}
